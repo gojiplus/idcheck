@@ -2,6 +2,8 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/gojiplus/idcheck/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/gojiplus/idcheck/actions/workflows/R-CMD-check.yml)
+[![CRAN status](https://www.r-pkg.org/badges/version/idcheck)](https://CRAN.R-project.org/package=idcheck)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/idcheck)](https://CRAN.R-project.org/package=idcheck)
 <!-- badges: end -->
 
 Is this string a valid identity number? `idcheck` answers for a whole
@@ -12,6 +14,12 @@ The first release covers India. A `TRUE` means the string is well formed. It
 does not mean the number was issued, or to whom.
 
 ## Installation
+
+```r
+install.packages("idcheck")
+```
+
+The development version is on GitHub:
 
 ```r
 # install.packages("pak")
