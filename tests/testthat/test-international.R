@@ -56,3 +56,16 @@ test_that("the international schemes agree with the R reference", {
     expect_gt(sum(got, na.rm = TRUE), 20)
   }
 })
+
+test_that("issuer ranges distinguish neighboring prefixes with valid Luhn digits", {
+  valid <- c(
+    "0605000000000009", "6767700000000005", "6767740000000001",
+    "30569309025904", "3059000000000004", "3088000000000009", "3095000000000000",
+    "3102000000000001", "3112000000000009", "3159000000000003",
+    "3337000000000008", "3349000000000004"
+  )
+  invalid <- c("3060000000000001", "3087000000000000", "3103000000000000", "3350000000000000")
+  expect_true(all(id_luhn_valid(c(valid, invalid))))
+  expect_true(all(id_valid(valid, "intl_payment_card")))
+  expect_false(any(id_valid(invalid, "intl_payment_card")))
+})

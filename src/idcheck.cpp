@@ -287,10 +287,8 @@ int leading(const char* b, int digits) {
 
 // ISO/IEC 7812: an issuer prefix and a length the issuer uses, then a Luhn
 // check digit. Luhn alone passes one random number in ten, these rules about
-// three in a hundred. Prefixes and
-// lengths for Visa, Mastercard, American Express, Discover, Diners Club,
-// JCB, UnionPay, RuPay and Maestro, from the issuer table of Wikipedia's
-// "Payment card number" (read 2026-11-14).
+// three in a hundred. The rules article records the issuer tables, including
+// Discover's routing ranges for Diners Club and JCB and legacy Maestro cards.
 bool intl_payment_card(const char* b, int m) {
   if (m < 12 || m > 19 || !all_digits(b, m)) return false;
   int two = leading(b, 2), four = leading(b, 4);
@@ -300,13 +298,18 @@ bool intl_payment_card(const char* b, int m) {
       ((two == 34 || two == 37) && m == 15) ||
       ((starts(b, "6011") || two == 65 || (leading(b, 3) >= 644 && leading(b, 3) <= 649)) &&
        m >= 16) ||
-      ((two == 30 || two == 36 || two == 38 || two == 39) && m >= 14) ||
-      ((four >= 3528 && four <= 3589) && m >= 16) ||
+      (two == 36 && m >= 14) ||
+      // Historical 14-digit Diners numbers also occur in research data.
+      (four >= 3000 && four <= 3059 && m == 14) ||
+      (((four >= 3000 && four <= 3059) || (four >= 3088 && four <= 3102) ||
+        (four >= 3112 && four <= 3120) || four == 3158 || four == 3159 ||
+        (four >= 3337 && four <= 3349) || (four >= 3528 && four <= 3589) ||
+        two == 38 || two == 39) && m >= 16) ||
       (two == 62 && m >= 16) ||
       ((two == 60 || two == 81 || two == 82 || starts(b, "508")) && m == 16) ||
-      ((four == 5018 || four == 5020 || four == 5038 || four == 5893 || four == 6304 ||
-        four == 6759 || (four >= 6761 && four <= 6763)) &&
-       m >= 12);
+      (starts(b, "0605") || four == 5018 || four == 5020 || four == 5038 ||
+       four == 5893 || four == 6304 || four == 6759 || (four >= 6761 && four <= 6763) ||
+       starts(b, "676770") || starts(b, "676774"));
   return issued && luhn_valid(b, m);
 }
 

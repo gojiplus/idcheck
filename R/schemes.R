@@ -107,7 +107,7 @@ id_schemes <- function() {
       "Department of Telecommunications, National Numbering Plan 2003",
       "Social Security Administration rules; placeholders as excluded by Microsoft Presidio",
       "NHS Data Dictionary, NHS Number",
-      "ISO/IEC 7812; issuer prefixes from Wikipedia's Payment card number table"
+      "ISO/IEC 7812, Discover Global Network, Micro Focus IDOL and Wikipedia"
     )
   )
 }
