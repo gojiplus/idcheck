@@ -10,8 +10,9 @@ Is this string a valid identity number? `idcheck` answers for a whole
 character vector at once, checks the check digit where the scheme has one, and
 returns `FALSE` for junk instead of stopping.
 
-The first release covers India. A `TRUE` means the string is well formed. It
-does not mean the number was issued, or to whom.
+The package checks Indian identity and mobile numbers, US Social Security
+numbers, UK NHS numbers and payment cards. A `TRUE` result means the number
+is well formed. It cannot tell you whether anyone issued it or who owns it.
 
 ## Installation
 
@@ -52,19 +53,21 @@ Spaces and hyphens are ignored and letters are upper-cased before a value is
 tested.
 
 `id_schemes()` lists what is covered and how strong each test is. A scheme
-marked `format` has no public check digit, so many arbitrary strings of the
-right shape will pass it; a scheme marked `checksum` rejects nine in ten of
-them (35 in 36 for GSTIN).
+marked `format` checks the structure of a number. A scheme marked
+`checksum` also tests a check digit or character.
 
 ```r
-id_schemes()[, c("scheme", "name", "check", "algorithm")]
-#>        scheme                                                 name    check   algorithm
-#> 1  in_aadhaar                                       Aadhaar number checksum    Verhoeff
-#> 2      in_pan                       Permanent Account Number (PAN)   format        <NA>
-#> 3    in_gstin Goods and Services Tax Identification Number (GSTIN) checksum Luhn mod 36
-#> 4     in_epic          Elector's Photo Identity Card (EPIC) number   format        <NA>
-#> 5 in_passport                                      Passport number   format        <NA>
-#> 6   in_mobile                                  Mobile phone number   format        <NA>
+id_schemes()[, c("scheme", "check", "algorithm")]
+#>              scheme    check   algorithm
+#> 1        in_aadhaar checksum    Verhoeff
+#> 2            in_pan   format        <NA>
+#> 3          in_gstin checksum Luhn mod 36
+#> 4           in_epic   format        <NA>
+#> 5       in_passport   format        <NA>
+#> 6         in_mobile   format        <NA>
+#> 7            us_ssn   format        <NA>
+#> 8            gb_nhs checksum      mod 11
+#> 9 intl_payment_card checksum        Luhn
 ```
 
 To ask what a column looks like, take the share that passes each scheme:
@@ -72,8 +75,12 @@ To ask what a column looks like, take the share that passes each scheme:
 ```r
 x <- c("999941057058", "999971658847", "999933119405", "999955183433", "n/a")
 vapply(id_schemes()$scheme, function(s) mean(id_valid(x, s)), numeric(1))
-#>  in_aadhaar      in_pan    in_gstin     in_epic in_passport   in_mobile
-#>         0.8         0.0         0.0         0.0         0.0         0.0
+#>        in_aadhaar            in_pan          in_gstin           in_epic
+#>               0.8               0.0               0.0               0.0
+#>       in_passport         in_mobile            us_ssn            gb_nhs
+#>               0.0               0.0               0.0               0.0
+#> intl_payment_card
+#>               0.0
 ```
 
 ## Check-digit algorithms

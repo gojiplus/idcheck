@@ -6,7 +6,7 @@
 \alias{idcheck-package}
 \title{idcheck: Validate Identity Numbers and Check Digits}
 \description{
-Tests whether strings are well-formed identity numbers, fast and vectorized over character vectors: Indian Aadhaar, Permanent Account Number, Goods and Services Tax Identification Number, voter identity card, passport and mobile numbers; US Social Security numbers; UK National Health Service numbers; and payment card numbers. The check-digit algorithms are exported on their own: Luhn, Verhoeff, Damm, and 'ISO/IEC 7064' MOD 11-2 and MOD 97-10. Malformed input returns FALSE rather than an error.
+Tests whether strings are well-formed identity numbers, fast and vectorized over character vectors: Indian Aadhaar, Permanent Account Number, Goods and Services Tax Identification Number, voter identity card, passport and mobile numbers; US Social Security numbers; UK National Health Service numbers; and payment card numbers. Exports the Luhn, Verhoeff, Damm, ISO/IEC 7064 MOD 11-2 and MOD 97-10 check-digit algorithms separately. Malformed input returns FALSE.
 }
 \seealso{
 Useful links:

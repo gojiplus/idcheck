@@ -1,18 +1,12 @@
-## Test environments
+## Update
 
-* macOS (local), R 4.6.0
-* win-builder, R-devel (2026-11-13 r90888 ucrt)
-* GitHub Actions: Ubuntu (release, devel, oldrel-1), macOS (release), Windows (release)
+This update adds checks for US Social Security numbers, UK NHS numbers
+and payment cards. These checks allow the upcoming piinata package to
+detect and redact these numbers using CRAN dependencies.
 
-## R CMD check results
-
-0 errors | 0 warnings | 1 note
-
-* This is a new submission.
-* Possibly misspelled words in DESCRIPTION: Aadhaar is the name of India's
-  identity number; Luhn, Verhoeff and Damm are the names of the authors of
-  check-digit algorithms.
+As requested in the review of 0.1.0, I removed the single quotes around
+ISO/IEC 7064 in DESCRIPTION.
 
 ## Reverse dependencies
 
-There are none; this is a new package.
+The CRAN package index lists no reverse dependencies.

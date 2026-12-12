@@ -1,10 +1,9 @@
-# idcheck (development version)
+# idcheck 0.2.0
 
-* New schemes beyond India: `us_ssn` (US Social Security number, by the SSA's
-  rules and without placeholders), `gb_nhs` (UK NHS number, modulus 11) and
-  `intl_payment_card` (issuer prefix, length and Luhn). Schemes used across
-  countries are named `intl_` and have no `country`. IBANs are left to
-  'checkstring', as the rules article decided.
+* `id_valid()` now checks US Social Security numbers (`us_ssn`), UK NHS
+  numbers (`gb_nhs`) and payment card numbers (`intl_payment_card`).
+  The card check uses the issuer prefix, number length and Luhn checksum.
+* `id_schemes()` reports `NA` for the country of international schemes.
 
 # idcheck 0.1.0
 
