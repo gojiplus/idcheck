@@ -1,4 +1,4 @@
-# idcheck
+# idcheck: validate identity, mobile and card numbers in R, check digits included
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/gojiplus/idcheck/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/gojiplus/idcheck/actions/workflows/R-CMD-check.yml)
